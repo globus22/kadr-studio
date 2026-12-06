@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автопилот · Кадр</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#171c27;font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+main{--accent:#5146e5;--line:#e1e5eb;--dim:#626b7b;--soft:#f6f7f9;--tint:#f0efff;--green:#147054;--warn:#885013;max-width:1510px;margin:auto;padding:32px clamp(20px,3.1vw,54px) 76px;overflow-wrap:anywhere;container:page / inline-size}
+main *{min-width:0}
+main a{color:#493ecd;text-decoration:none;font-weight:600}
+main a:hover{text-decoration:underline}
+main :is(button,.btn,input,select,textarea){font:inherit;color:inherit;border-radius:9px;border:1px solid #d7dce5;background:white;max-width:100%;padding:9px 12px}
+main :is(button,.btn,summary){font-weight:600;cursor:pointer;line-height:1.4}
+main :is(button,.btn){min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .14s,border-color .14s}
+main :is(button,.btn):hover{background:#f9f9ff;border-color:#b5b0e9;text-decoration:none}
+main :is(button,.btn).primary{background:var(--accent);color:white;border-color:transparent}
+main .primary:hover{background:#4337cf}
+main button:disabled{opacity:.56;cursor:not-allowed}
+main button.danger{color:#a2363b}
+main svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main :is(h1,h2,h3,p){margin:0}
+main :is(h1,h2,h3){line-height:1.24;letter-spacing:-.028em;font-weight:650}
+main h1{font-size:clamp(26px,2.45vw,36px)}
+main h2{font-size:clamp(20px,1.62vw,25px)}
+main h3{font-size:16px}
+main :is(p,small,.small){color:var(--dim)}
+main :is(small,.small){font-size:13px;font-weight:400}
+main :is(.row,.spread){display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+main .spread{justify-content:space-between}
+main :is(.stack,.grid,.split,.pair){display:grid;gap:18px;align-items:start}
+main .stack{gap:14px}
+main .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+main .grid{grid-template-columns:minmax(274px,28%) minmax(0,1fr);gap:20px}
+main .panel{border-radius:14px;background:white;border:1px solid var(--line);padding:22px}
+main .hero{margin-bottom:20px;gap:16px}
+main .hero p{margin-top:6px}
+main .titleline{gap:14px}
+main #conn{font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px}
+main #conn:before{content:"";width:7px;height:7px;background:#b4bac7;border-radius:50%}
+main #conn[data-ok=yes]:before{background:#18956c}
+main #conn[data-ok=no]:before{background:#bf4444}
+main .info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 0;gap:0}
+main .info>div{display:flex;align-items:center;gap:12px;padding:0 clamp(14px,1.7vw,26px)}
+main .info>div+div{border-left:1px solid var(--line)}
+main .info b{display:block;font-weight:600;margin-top:1px}
+main .symbol{display:inline-grid;place-items:center;border-radius:10px;width:38px;height:38px;flex:none;background:var(--tint);color:var(--accent)}
+main .symbol svg{height:20px;width:20px}
+main #telegramReview{padding-top:10px}
+main .switch{display:flex;align-items:stretch;gap:20px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid #dadfe8;margin:18px 0 22px}
+main .switch button{font-size:14px;flex:none;border-radius:0;border:0;border-bottom:2px solid transparent;color:var(--dim);background:none;padding:12px 1px;white-space:nowrap;gap:7px}
+main .switch button.current,main .switch button:hover{color:var(--accent);border-bottom-color:var(--accent);background:none}
+main .switch button:focus-visible{outline-offset:-3px}
+main .count{font-size:12px;font-variant-numeric:tabular-nums;padding:2px 7px;background:#e9ecf1;border-radius:6px}
+main .current .count{background:#e5e2ff}
+main [data-tab=journal]{margin-left:auto}
+main .list{display:grid;gap:9px;max-height:min(80vh,870px);overflow:auto;scrollbar-width:thin;padding:3px;margin:-3px;scroll-padding:3px}
+main .entry{border:1px solid var(--line);border-radius:12px;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;text-align:left;padding:13px;align-items:start;justify-content:start}
+main .entry.current{border-color:var(--accent);box-shadow:inset 0 0 0 .5px var(--accent);background:#f8f7ff}
+main .entry .thumb{display:grid;place-items:center;aspect-ratio:9/14;border-radius:7px;overflow:hidden;background:#e9ebf3;color:#646885}
+main .thumb img{object-fit:cover;width:100%;height:100%}
+main .entry .meta{display:grid;justify-items:start;gap:6px}
+main .entry small{font-size:12px}
+main .entry b{font-weight:600;line-height:1.35}
+main :is(.pill,.mark){display:inline-flex;align-items:center;gap:6px;border-radius:6px;font-size:12px;font-weight:600;padding:4px 8px;line-height:1.25;background:var(--tint);color:#473bc5}
+main .pill.good{color:var(--green);background:#e8f6ef}
+main .pill.muted{color:#515e70;background:#edf0f4}
+main .mark{color:#99333b;background:#fff0f0}
+main .plan{padding:18px}
+main ol{list-style:none;margin:0;padding:0;counter-reset:topic}
+main li{display:flex;gap:10px;align-items:baseline;line-height:1.4}
+main li+li{margin-top:11px}
+main li:before{counter-increment:topic;content:counter(topic,decimal-leading-zero);color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+main .plan details{margin-top:14px}
+main #preview{gap:16px;scroll-margin-top:80px;container:review / inline-size}
+main #preview .split{grid-template-columns:minmax(200px,.86fr) minmax(0,1.14fr);gap:22px}
+main .stage{display:grid;place-items:center;background:#181b24;border-radius:12px;overflow:hidden}
+main video{display:block;aspect-ratio:9/16;width:100%;max-width:min(325px,36vh);height:auto;background:#171a24}
+main .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+main .cards img{display:block;width:100%;border-radius:6px;border:1px solid var(--line)}
+main .media>a{font-size:13px;text-align:center}
+main details{border-top:1px solid var(--line);padding-top:11px}
+main summary{display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none}
+main summary::-webkit-details-marker{display:none}
+main summary:after{content:"";width:7px;height:7px;flex:none;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 5px 4px 0}
+main details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
+main details[open]>summary{margin-bottom:12px}
+main .copy{max-height:280px;overflow:auto;white-space:pre-wrap}
+main .note{background:#fff7e9;color:var(--warn);border:1px solid #f1dfbb;padding:12px;border-radius:9px}
+main .call{background:var(--soft);border-radius:11px;padding:15px;gap:11px}
+main .call a{font-size:13px}
+main .delivery{gap:6px;border:1px solid var(--line);background:white}
+main .delivery.verified>span{color:var(--green)}
+main .delivery>.small:empty{display:none}
+main .delivery>span{font-size:13px}
+main .check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:400}
+main input[type=checkbox]{appearance:auto;width:17px;height:17px;flex:none;accent-color:var(--accent);margin:2px 0 0}
+main label{display:grid;gap:6px;font-weight:600}
+main :is(input:not([type=checkbox]),textarea,select){width:100%;font-weight:400}
+main textarea{resize:vertical}
+main #dest{font-size:13px;font-weight:500}
+main #dest:empty{display:none}
+main #config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+main #config>.panel{align-content:start;gap:16px}
+main #config h2{font-size:19px;display:flex;align-items:center;gap:9px}
+main #config h2 svg{color:var(--accent);width:20px;height:20px}
+main .savebar{grid-column:1/-1;position:sticky;bottom:12px;box-shadow:0 4px 20px #171c270e;padding:14px 18px}
+main .logline{display:grid;grid-template-columns:150px 1fr;gap:18px;border-top:1px solid var(--line);padding:14px 0}
+main .logline small{font-variant-numeric:tabular-nums}
+main #errors:empty{display:none}
+main .empty{display:grid;justify-items:center;text-align:center;padding:62px 12px;gap:13px}
+main .empty .symbol{width:52px;height:52px;border-radius:15px;margin-bottom:5px}
+main .empty p{max-width:405px}
+main .empty .symbol svg{width:26px;height:26px}
+main .empty .btn{margin-top:6px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:min(520px,92vw);width:max-content;background:#202535;color:#fff;border-radius:11px;box-shadow:0 6px 24px #171c2718;padding:14px 18px;z-index:120}
+#toast.bad{background:#983545}
+#toast:empty,main [hidden],main .hidden,main .list:empty{display:none!important}
+main :focus-visible{outline:3px solid #7568f1;outline-offset:2px}
+@container review (max-width:540px){main #preview .split{grid-template-columns:1fr}main .media{grid-template-columns:1fr}main .media :is(.cards,a){width:100%;max-width:345px;justify-self:center}main video{max-width:min(270px,30vh)}}
+@container page (max-width:880px){main .grid{grid-template-columns:240px minmax(0,1fr);gap:14px}main .switch{gap:15px}main .info .symbol{display:none}main .panel:not(.info){padding:16px}main #config{grid-template-columns:1fr}main .entry{grid-template-columns:41px 1fr;padding:10px;gap:9px}}
+@container page (max-width:690px){main .grid{grid-template-columns:1fr}main .sidebar{display:contents}main #jobs{order:1;display:flex;overflow:auto;scroll-snap-type:x proximity;gap:10px}main #preview{order:2}main .plan{order:3}main .entry{flex:0 0 min(78vw,282px);scroll-snap-align:start}main .switch{margin:13px 0 16px}main .logline{grid-template-columns:1fr;gap:4px}main .hero{margin-bottom:14px;gap:12px}main .info{grid-template-columns:1fr 1fr}main .info>div:last-child{display:none}main .switch button{font-size:13px}main .hero .actions{width:100%}main .hero .actions button{flex:1;padding:9px 6px;font-size:13px}}
+@media(max-width:710px){main{padding:20px 14px 60px}main .pair{grid-template-columns:1fr}main .hero .actions svg{display:none}main .savebar p{display:none}main #telegramReview{font-size:12px}main .info{padding:12px 0}}
+@media(prefers-reduced-motion:reduce){main *{transition:none!important}}
+</style>
+<link rel="stylesheet" href="/shell.css"></head>
+<body class="k"><script src="/shell.js"></script>
+<main>
+<div class="hero spread">
+ <div><div class="row titleline"><h1>Автопилот</h1><span id="conn" role="status">Загрузка…</span></div>
+ <p id="status">Проверяем очередь…</p></div>
+ <div class="row actions">
+  <button id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 7M20 4v6h-6"/></svg>Обновить метрики</button>
+  <button id="run" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="runLabel">Подготовить выпуск</span></button>
+ </div>
+</div>
+<section class="panel info" aria-label="Состояние автоматизации">
+ <div><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Автосборка</small><b id="schedule">Загрузка…</b></div></div>
+ <div><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9 5V3m6 2V3M4 10h16m-11 4 2 2 4-4"/></svg></span><div><small>На проверке</small><b id="reviewCount">Загрузка…</b></div></div>
+ <div><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6zM8.5 12l2.2 2.2 4.8-5"/></svg></span><div><small>Публикация</small><b>После одобрения</b></div></div>
+</section>
+<p id="telegramReview" class="small" hidden></p>
+<div class="switch" id="tabs" role="group" aria-label="Разделы автопилота"></div>
+<div id="queue" class="grid">
+ <aside class="stack sidebar" aria-label="Выпуски и план">
+  <div id="jobs" class="list"></div>
+  <div class="panel stack plan"><h3>Дальше в плане</h3><div id="plan"></div></div>
+ </aside>
+ <section id="preview" class="panel stack" aria-label="Проверка выпуска" tabindex="-1">Получаем выпуски…</section>
+</div>
+<section id="journal" class="panel stack" hidden><h2>Журнал работы</h2><div id="errors"></div><div id="events"></div></section>
+<section id="prefs" hidden></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),entries=o=>Object.entries(o||{}),safeLink=s=>/^https:\/\//i.test(s||'')?'<a href="'+esc(s)+'" target="_blank" rel="noopener noreferrer">'+esc(s)+'</a>':esc(s);
+const pad=n=>String(n).padStart(2,'0'), date=v=>v?new Date(v).toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'',checked=v=>v?'checked':'';
+let state,view='pending',focusId=new URLSearchParams(location.search).get('job')||'',signature='',timer,loading=false,busy=false,requestNo=0,formOpen=false;
+const buckets={pending:'На проверке',approved:'Одобрено',rejected:'Архив',journal:'Журнал',prefs:'Настройки'};
+const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+const icons={clock:'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',journal:'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4',prefs:'M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zm5 10h4v4h-4z',video:'M3 5h18v14H3zM10 9v6l5-3z',empty:'M4 4h16v16H4zM4 14h5l1 2h4l1-2h5M9 9l2 2 4-4',sources:'M3 7h7l2-3h9v15H3zM3 10h18',send:'M3 11l18-8-8 18-3-7-7-3zM10 14L21 3'};
+const describe=j=>j.supersededBy?'Есть новая версия':j.rejected?'Отклонено':j.approved?'Одобрено':({ready:'На проверке',queued:'В очереди',rendering:'Сборка',error:'Сбой'})[j.status]||'Подготовка';
+const bucket=j=>j.rejected?'rejected':j.approved?'approved':'pending';
+const names={queued:'В очереди',sending:'Отправляется',sent:'Отправлено',unknown:'Проверьте вручную',blocked:'Заблокировано',error:'Ошибка'};
+const ytPrivacy={private:'закрытый доступ',unlisted:'доступ по ссылке',public:'открытый доступ'};
+const networks={youtube:'YouTube',telegram:'Telegram · видео',telegram_post:'Telegram · пост',telegram_cards:'Telegram · карточки',instagram:'Instagram Reels',instagram_cards:'Instagram · карусель',threads:'Threads · текстовая ветка',vk:'VK'};
+function routeName(k,v,history=false){
+ if(k==='threads'&&history)return v.split(' · ').slice(0,2).join(' · ')+' · текстовая ветка';
+ if(k!=='youtube')return v;
+ return v.replace(/ · (private|unlisted|public)$/,(_,mode)=>history?'':' · '+ytPrivacy[mode])
+}
+function deliveryName(k,r){
+ if(Object.hasOwn(networks,k)){
+  const delivered=k==='youtube'?'Загружено':'Отправлено';
+  if(r.status==='sent')return r.verifiedAt&&r.visibility==='public'?'Опубликовано · открытый доступ проверен '+date(r.verifiedAt):delivered+' · открытый доступ не подтверждён';
+  const reason=({...ytPrivacy,public:'ожидаем подтверждения для зрителей',processing:'идёт обработка',failed:'сбой обработки',unknown:'нет ответа о доступности'})[r.visibility];
+  if(r.status==='verifying')return delivered+' · проверяем доступ'+(reason?' · '+reason:'');
+  if(r.status==='not_public')return 'Открытый доступ не подтверждён · '+(reason||'нет ответа о доступности')
+ }
+ return names[r.status]||r.status
+}
+function deliveryNote(k,r){
+ if(!Object.hasOwn(networks,k))return '';
+ if(r.status==='verifying')return '<p class="small">Проверка продолжится автоматически. Статус доступен и в личном чате бота по команде /status.</p>';
+ if(r.status==='not_public'||(r.status==='sent'&&!(r.verifiedAt&&r.visibility==='public')))return '<p class="note">Проверьте публикацию '+(k==='youtube'?'в YouTube Studio':'на площадке')+' и нажмите «Обновить метрики» вверху страницы. «Кадр» проверит доступ повторно без новой отправки.</p>';
+ return ''
+}
+function deliverySummary(job){
+ const rows=entries(job.deliveries).filter(([k])=>Object.hasOwn(networks,k)).map(([,r])=>r);
+ if(!rows.length)return '';
+ const done=rows.filter(r=>r.status==='sent'&&r.verifiedAt&&r.visibility==='public').length;
+ const attention=rows.some(r=>['not_public','error','unknown','blocked'].includes(r.status));
+ return '<small>'+ (attention?'Проверьте отправку · ':'')+'В открытом доступе '+done+' из '+rows.length+'</small>'
+}
+function badge(j){
+ const style=j.status==='error'?'mark':j.rejected?'pill muted':j.approved?'pill good':'pill';
+ return '<span class="'+style+'">'+esc(describe(j))+'</span>'
+}
+function entry(x,active){
+ const cover=x.cover?'<img loading="lazy" alt="" src="/files/'+encodeURIComponent(x.id)+'/cover.jpg">':icon(icons.video);
+ return '<button data-job="'+esc(x.id)+'" class="entry '+(active?'current':'')+'" aria-pressed="'+active+'"><span class="thumb">'+cover+'</span><span class="meta"><small>'+esc(date(x.created))+' · '+(x.automatic?'Авто':'Студия')+'</small><b>'+esc(x.title)+'</b>'+badge(x)+deliverySummary(x)+'</span></button>'
+}
+function tell(s,bad=false){clearTimeout(timer);$('toast').textContent=s;$('toast').className=bad?'bad':'';timer=setTimeout(()=>$('toast').textContent='',bad?9500:4000)}
+async function api(route='',body){
+ const audio=body instanceof File&&route.startsWith('/recording/');
+ const target=(audio?'/api':'/api/auto')+route;
+ const r=await fetch(target,body?{method:'POST',headers:{'Content-Type':audio?'application/octet-stream':'application/json','X-Studio':'1'},body:audio?body:JSON.stringify(body)}:{cache:'no-store'});
+ const x=await r.json();if(!r.ok||x.error)throw Error(x.error||'Ошибка сервера');return x
+}
+async function reload(force=false){if((loading||busy)&&!force)return;const n=++requestNo;loading=true;try{const data=await api();if(n!==requestNo)return;state=data;$('conn').dataset.ok='yes';$('conn').textContent='На этом компьютере';paint()}catch(e){$('conn').dataset.ok='no';$('conn').textContent='Нет связи';if(!state)$('preview').textContent='Не удалось открыть очередь. Проверьте, запущена ли студия.';if(force||!state)tell(e.message,true)}finally{if(n===requestNo)loading=false}}
+async function post(route,body,message,after){if(busy)return;busy=true;++requestNo;loading=false;document.querySelectorAll('button:not(:disabled)').forEach(b=>{b.disabled=true;b.dataset.busy='1'});try{const result=await api('/'+route,body);if(after)after(result);tell(message)}catch(e){tell(e.message,true)}finally{busy=false;document.querySelectorAll('[data-busy]').forEach(b=>{delete b.dataset.busy;b.disabled=false});await reload(true)}}
+function go(v){view=v;formOpen=false;signature='';paint();const tab=document.querySelector('[data-tab="'+v+'"]');tab?.focus({preventScroll:true});tab?.scrollIntoView({block:'nearest',inline:'nearest'})}
+function channelBox(prefix,selected,available){return entries(available).map(([k,v])=>'<label class="check"><input type="checkbox" name="'+prefix+'" value="'+esc(k)+'" data-label="'+esc(v)+'" '+checked(selected.includes(k))+'><span>'+esc(routeName(k,v))+'</span></label>').join('')||'<p>Нет подключённых площадок. <a href="/connect">Настроить аккаунты</a></p>'}
+function threadPreviews(text){
+ const parts=String(text||'').split(/\r?\n[^\S\r\n]*\r?\n/).map(x=>x.trim()).filter(Boolean);
+ return parts.length===2&&parts[0].includes('?')
+   ? [['Threads · пост-вопрос',parts[0]],['Threads · комментарий-ответ',parts[1]]]
+   : [['Threads',text]];
+}
+function destinations(){return Object.fromEntries([...document.querySelectorAll('input[name="target"]:checked')].map(x=>[x.value,x.dataset.label]))}
+function updateSend(){if(!$('send'))return;const selected=entries(destinations()).map(([k,v])=>routeName(k,v));$('send').textContent=selected.length?'Одобрить и отправить · '+selected.length:'Выберите площадки';$('send').disabled=!selected.length||busy;$('dest').textContent=selected.join(' · ')}
+function dispatch(j){
+ const available=Object.fromEntries(entries(state.channels).filter(([k])=>(!j.deliveries?.[k]||j.deliveries[k].status==='blocked')&&!(k==='telegram'&&j.publication)));
+ const records=entries(j.deliveries).map(([k,r])=>'<div class="stack call delivery '+(r.status==='sent'&&r.verifiedAt&&r.visibility==='public'?'verified':'')+'"><b>'+esc(routeName(k,r.label||k,true))+'</b><span>'+esc(deliveryName(k,r))+'</span>'+deliveryNote(k,r)+(r.url?safeLink(r.url):'')+(r.message?'<p>'+esc(r.message)+'</p>':'')+'<p class="small">'+entries(r.metrics).filter(([k,v])=>v!=null&&['views','shares','leads','retention'].includes(k)).map(([k,v])=>({views:'Просмотры',shares:'Пересылки',leads:'Заявки',retention:'Удержание'})[k]+' '+esc(v)+(k==='retention'?'%':'')).join(' · ')+'</p>'+(r.status==='unknown'?'<form class="stack resolve" data-slug="'+esc(k)+'"><p>Проверьте канал. Если публикация уже есть, укажите её ID. Повторной отправки не будет.</p><label>ID публикации<input name="externalId" required maxlength="200"></label><button>Подтвердить размещение</button></form>':'')+'</div>').join('');
+ return records+(j.approved?'<a class="btn" href="/files/'+j.id+'/kit.zip" download>Скачать ZIP ↓</a><a class="btn" href="/files/'+j.id+'/social.zip" download>Ролик и подписи для соцсетей ↓</a>':'')+(!j.rejected&&(!j.approved||entries(available).length)?'<div class="call stack"><h3>Площадки публикации</h3>'+channelBox('target',state.settings.targets,available)+(entries(available).length?'<p class="small">Публикация начнётся сразу после одобрения. Проверьте адресатов, права и содержание.</p><strong id="dest"></strong><button class="primary" id="send">Одобрить и отправить</button>':'')+(!j.approved?'<button id="archive">Одобрить без отправки</button><button class="danger" id="reject">Отклонить выпуск</button>':'')+'</div>':'')
+}
+function recording(j){
+ if(j.approved||j.rejected||(j.data?.presenter||'stick')!=='stick')return '';
+ if(!state.asr)return '<p class="small">Для собственной записи установите распознавание речи через Setup-ASR.cmd.</p>';
+ return '<details><summary>Добавить запись диктора</summary><form id="recordedVoice" class="stack" data-job="'+j.id+'"><p class="small">Прочитайте сценарий одним дублем. «Кадр» подстроит сцены и титры под запись. WAV, MP3, M4A или OGG до 24 МБ.</p><label>Аудиофайл<input name="recording" required type="file" accept=".wav,.mp3,.m4a,.ogg,.flac,.aac,.webm,audio/*"></label><button type="submit">Собрать с записью</button></form></details>';
+}
+function preview(j){
+ if(!j){
+  const [heading,description]={
+   pending:['Очередь свободна','Подготовьте выпуск автоматически или откройте студию, чтобы начать со своей идеи. Публикация возможна только после вашего одобрения.'],
+   approved:['Одобренных выпусков пока нет','Здесь появятся одобренные выпуски, ссылки на публикации и результаты проверки доступа.'],
+   rejected:['Архив пуст','Отклонённые выпуски сохраняются здесь. Они не отправляются в соцсети.']
+  }[view];
+  return '<div class="empty"><span class="symbol">'+icon(icons.empty)+'</span><h2>'+heading+'</h2><p>'+description+'</p>'+(view==='pending'?'<a href="/" class="btn">Открыть студию</a>':'<button data-tab="pending">Вернуться в очередь</button>')+'</div>'
+ }
+ const d=j.data||{},path='/files/'+j.id+'/';
+ return '<div class="spread">'+badge(j)+'<a href="/?job='+j.id+'">Открыть в студии ↗</a></div><h2>'+esc(j.title)+'</h2>'+(j.supersededBy?'<a href="/auto?job='+encodeURIComponent(j.supersededBy)+'">К новой версии →</a>':'')+(j.status!=='ready'?'<p>'+esc(j.message)+'</p>':('<div class="split"><div class="stack media"><div class="stage"><video controls playsinline preload="metadata" aria-label="Предпросмотр выпуска" '+(j.cover?'poster="'+path+'cover.jpg" ':'')+'src="'+path+'film.mp4"></video></div><div class="cards">'+[1,2,3,4,5].map(n=>'<a href="'+path+'0'+n+'.png" target="_blank" rel="noopener"><img src="'+path+'0'+n+'.png" alt="Карточка '+n+'"></a>').join('')+'</div><a href="'+path+'captions.srt" target="_blank" rel="noopener">Проверить субтитры ↗</a></div><div class="stack">'+(d.reference?'<p class="small">Источник · '+safeLink(d.reference)+'</p>':'')+(j.review||[]).map(s=>'<p class="note">'+esc(s)+'</p>').join('')+(j.actual_voice==='silent'&&d.voice!=='silent'?'<p class="note">Озвучка недоступна. Видео без голоса.</p>':'')+[['Пост',d.post],...threadPreviews(d.thread),['Сценарий',(d.scenes||[]).map(a=>a.text).join('\n\n')]].map(([t,x])=>'<details><summary>'+t+'</summary><div class="copy">'+esc(x)+'</div></details>').join('')+(j.actual_voice==='recorded'?'<p class="small">Озвучка · запись диктора</p>':j.voice_engine==='kitten-tts-2-mini'?'<p class="small">Озвучка · '+(j.actual_voice==='female'?'Анастасия':'Дмитрий')+'</p>':'')+recording(j)+dispatch(j)+'</div></div>'))
+}
+
+function settings(){
+ const c=state.settings;
+ const select=(k,title,options)=>'<label>'+title+'<select name="'+k+'">'+entries(options).map(([v,t])=>'<option value="'+v+'" '+(v===c[k]?'selected':'')+(v==='avatar'&&!state.avatar?' disabled':'')+'>'+t+'</option>').join('')+'</select></label>';
+ const tick=(k,t)=>'<label class="check"><input name="'+k+'" type="checkbox" '+checked(c[k])+' '+(k==='remote'&&!state.ai?'disabled':'')+'><span>'+t+'</span></label>';
+ const topic=state.channel?'<input type="hidden" name="topic" value="both"><div class="call"><b>'+esc(state.channel.name)+'</b><p>'+esc(state.channel.subject)+'</p><p class="small">Аудитория · '+esc(state.channel.audience)+'</p></div>':select('topic','Рубрики',{both:'Обе рубрики по плану',math:'Зрительные опыты',ai:'Цифровые находки'});
+ $('prefs').innerHTML='<form id="config" class="stack"><div class="panel stack"><h2>'+icon(icons.clock)+'Расписание и темы</h2>'+tick('enabled','Автоматически готовить выпуски и обновлять метрики')+'<p>Студия должна быть запущена. Расписание действует по местному времени компьютера. Отправка всегда требует одобрения.</p><div class="pair"><label>Час запуска<select name="hour">'+Array.from({length:24},(_,i)=>'<option value="'+i+'" '+(i===c.hour?'selected':'')+'>'+pad(i)+':00</option>').join('')+'</select></label><label>Лимит выпусков на проверке<input type="number" name="limit" required min="1" max="8" value="'+c.limit+'"></label></div>'+topic+'</div><div class="panel stack"><h2>'+icon(icons.sources)+'Источники</h2>'+tick('watch','Брать новые файлы из папки Inbox')+'<p class="small">'+esc(state.inbox)+'</p><p>Добавьте текст UTF-8, аудио или видео до 200 МБ и 10 минут. Храните здесь только материалы для выпуска. Новые файлы могут запустить сборку вне расписания.</p><label>Публичные RSS, Atom и каналы YouTube<textarea name="feeds" rows="4" placeholder="По одному адресу HTTPS или ID канала UC… на строке">'+esc(c.feeds.join('\n'))+'</textarea></label><small>До восьми источников. Не вставляйте ключи или закрытые ссылки. Без лент студия использует свой банк тем и ваши материалы.</small></div><div class="panel stack"><h2>'+icon(icons.video)+'Сценарий и оформление</h2>'+select('presenter','Ведущий',{stick:'Персонажи и редакционная графика',original:'Исходные кадры, если есть видео',avatar:'Личный аватар HeyGen'+(state.avatar?'':' · не подключён')})+'<div class="pair">'+select('theme','Оформление анимации',{alternate:'Палитра по рубрике',paper:'Светлая редакционная',night:'Тёмная редакционная'})+select('voice','Озвучка анимации',{female:state.voice_engine==='kitten-tts-2-mini'?'Анастасия':'Женский нейроголос',male:state.voice_engine==='kitten-tts-2-mini'?'Дмитрий':'Мужской нейроголос',silent:'Без голоса'})+'</div>'+tick('remote','Разрешаю передавать текст из источников, включая расшифровки, в OpenAI для автоматической подготовки сценария. Возможны расходы.'+(state.ai?'':' Сначала подключите API.'))+'<p class="small">В режиме аватара реплики передаются в HeyGen. Сервис может списать кредиты за каждый выпуск до его одобрения. Используйте только разрешённый голос и образ.</p></div><div class="panel stack"><h2>'+icon(icons.send)+'Площадки по умолчанию</h2><p>В панели проверки эти направления будут заранее отмечены. Сохранение настроек ничего не публикует. Права на публикацию и статус ключей проверяет площадка при отправке.</p>'+channelBox('preferred',c.targets,state.channels)+'</div><div class="panel spread savebar"><p class="small">Публикация только после вашего одобрения</p><div class="row"><button type="button" id="cancel">Отмена</button><button class="primary">Сохранить настройки</button></div></div></form>';
+ formOpen=true
+}
+function paint(){
+ if(!state)return;
+ const c=state.settings,all=state.jobs||[];
+ if(!window.deepChecked){const initial=all.find(j=>j.id===focusId);if(initial)view=bucket(initial);window.deepChecked=true}
+ const list=all.filter(j=>bucket(j)===view);
+ const pending=all.filter(j=>j.status==='ready'&&bucket(j)==='pending').length;
+ $('status').textContent=state.channel?state.channel.name+' · '+state.channel.subject:'Подготовка выпусков и проверка публикаций';
+ $('schedule').textContent=state.running?'Идёт подготовка':c.enabled?'Ежедневно в '+pad(c.hour)+':00':'На паузе';
+ $('reviewCount').textContent=pending===0?'Нет готовых выпусков':pending+' '+(pending%10===1&&pending%100!==11?'выпуск':pending%10>=2&&pending%10<=4&&!(pending%100>=12&&pending%100<=14)?'выпуска':'выпусков');
+ const review=state.telegramReview||{},tg=$('telegramReview');
+ tg.hidden=!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(review.username||'');
+ if(!tg.hidden){const info={active:'Отправьте боту /queue для одобрения и /status для проверки публикаций.',starting:'Подключение запускается.',conflict:'Этот бот занят другим подключением.',webhook:'Этот бот подключён к webhook.',changed:'Проверьте подключение и владельца канала.',unavailable:'Ожидаем связи с Telegram.'};const url='https://t.me/'+review.username;
+ patch('telegramReview','Проверка с телефона · <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">@'+esc(review.username)+'</a> · '+(info[review.phase]||''))}
+ const waiting=all.filter(j=>j.automatic&&!j.rejected&&!j.approved&&j.status!=='error').length;
+ $('run').disabled=busy||state.running||waiting>=c.limit;
+ $('runLabel').textContent=waiting>=c.limit?'Лимит автосборок · '+waiting+' из '+c.limit:state.running?'Подготовка…':'Подготовить выпуск';
+ $('run').title=waiting>=c.limit?'Одобрите или отклоните выпуск, чтобы освободить место.':'';
+ const html=entries(buckets).map(([k,t])=>'<button data-tab="'+k+'" aria-pressed="'+(view===k)+'" class="'+(view===k?'current':'')+'">'+(icons[k]?icon(icons[k]):'')+t+(k==='journal'||k==='prefs'?'':'<span class="count">'+all.filter(j=>bucket(j)===k).length+'</span>')+'</button>').join('');
+ patch('tabs',html);$('queue').hidden=['journal','prefs'].includes(view);$('journal').hidden=view!=='journal';$('prefs').hidden=view!=='prefs';
+ if(view==='prefs'){if(!formOpen)settings();return}
+ if(view==='journal'){
+ const errors=Object.values(state.sourceErrors||{});
+ patch('errors',errors.length?'<div class="note stack"><b>Пропущенные материалы</b>'+errors.map(v=>esc(v)).join('<br>')+'<button id="retry">Вернуть в очередь после исправления</button></div>':'');
+ patch('events',(state.events||[]).map(o=>'<div class="logline"><small>'+esc(date(o.at))+'</small><div>'+esc(o.text)+'</div></div>').join('')||'Здесь будут видны этапы подготовки и отправки.');return}
+ const j=list.find(j=>j.id===focusId)||list.find(x=>x.status==='ready'&&x.automatic)||list[0];focusId=j?.id||'';
+ patch('jobs',list.map(x=>entry(x,x===j)).join(''));
+ patch('plan',(state.next.length?'<ol>'+state.next.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol>':'<p class="small">План появится после следующей автоматической сборки.</p>')+(state.signals?.length?'<details><summary>Темы из лент</summary><p class="small">Баллы учитывают свежесть и доступную статистику. Это не прогноз просмотров.</p>'+state.signals.map(x=>'<p class="small"><b>'+esc(x.score)+'</b> · <a target="_blank" rel="noreferrer" href="'+esc(x.reference)+'">'+esc(x.title)+'</a></p>').join('')+'</details>':''));
+ const key=JSON.stringify([view,j,state.channels,c.targets]);
+ if(key!==signature){
+ const same=$('preview').dataset.job===focusId,prior=destinations(),video=$('preview').querySelector('video'),open=[...$('preview').querySelectorAll('details')].map(k=>k.open),prev=$('preview').querySelector('.resolve input');
+ if(prev===document.activeElement&&prev&&same)return;
+ $('preview').innerHTML=preview(j);$('preview').dataset.job=focusId;signature=key;
+ if(same&&video&&$('preview').querySelector('video')){
+ $('preview').querySelector('video').replaceWith(video);$('preview').querySelectorAll('details').forEach((el,i)=>el.open=!!open[i]);
+ document.querySelectorAll('[name=target]').forEach(el=>el.checked=prior[el.value]===el.dataset.label)
+ }
+ updateSend()
+ }
+}
+function patch(id,html){const el=$(id);if(el._html!==html){el.innerHTML=html;el._html=html}}
+document.addEventListener('change',e=>{if(e.target.name==='target')updateSend()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('main button');if(!b||busy||!state)return;
+ if(b.dataset.tab){go(b.dataset.tab);return}
+ if(b.dataset.job){focusId=b.dataset.job;paint();if($('queue').clientWidth<=690){$('preview').focus({preventScroll:true});$('preview').scrollIntoView({block:'start'})}else document.querySelector('#jobs [aria-pressed="true"]')?.focus({preventScroll:true});return}
+ if(b.id==='cancel')go('pending');
+ if(b.id==='run')post('run',{},'Запрос на сборку принят. Результат появится в очереди или журнале.',()=>{if(view!=='prefs'){view='pending';focusId=''}});
+ if(b.id==='retry')post('retry',{},'Пропущенные материалы доступны для новой попытки.');
+  if(b.id==='refresh')post('refresh',{},'Запрошены метрики и проверка доступа на площадках. Статус выпуска смотрите в разделе «Одобрено».');
+ const j=state.jobs.find(k=>k.id===focusId);
+ if(!j)return;
+ if(b.id==='reject'&&confirm('Отклонить выпуск «'+j.title+'»? Он останется в истории без отправки.'))post('reject',{id:j.id},'Выпуск отклонён.');
+ if(b.id==='send'||b.id==='archive'){
+ const targets=b.id==='send'?destinations():{};
+ if(b.id==='send'&&!Object.keys(targets).length)return;
+ post('approve',{id:j.id,targets,archive:j.archive,confirm:true},b.id==='send'?'Одобрено. Следите за состоянием каждой отправки.':'Архив одобрен. Ничего не отправлено.',()=>{view='approved';signature=''})
+ }
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target,fd=new FormData(f);
+ if(f.classList.contains('resolve')){post('resolve',{id:focusId,slug:f.dataset.slug,externalId:fd.get('externalId').trim()},'ID сохранён. Повтор не запущен.');return}
+ if(f.id==='recordedVoice'){
+  const file=fd.get('recording');
+  if(!file?.size||file.size>24*1024*1024){tell('Выберите непустой аудиофайл до 24 МБ.',true);return}
+  post('recording/'+encodeURIComponent(f.dataset.job),file,'Началась сборка с записью диктора.',result=>{view='pending';focusId=result.id;signature='' });return
+ }
+ if(f.id!=='config')return;
+ const c={enabled:fd.has('enabled'),watch:fd.has('watch'),remote:fd.has('remote'),hour:Number(fd.get('hour')),limit:Number(fd.get('limit')),topic:fd.get('topic'),presenter:fd.get('presenter'),theme:fd.get('theme'),voice:fd.get('voice'),targets:fd.getAll('preferred'),feeds:fd.get('feeds').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)};
+ if((c.remote||c.presenter==='avatar')&&!confirm('Разрешить автоматическую отправку текста в '+[c.remote&&'OpenAI',c.presenter==='avatar'&&'HeyGen'].filter(Boolean).join(' и ')+'? Возможны списания за каждую подготовку до одобрения публикации.'))return;
+ post('settings',c,'Настройки сохранены.',()=>{formOpen=false;view='pending';signature='';scrollTo(0,0)})
+});
+if(Object.hasOwn(buckets,location.hash.slice(1)))view=location.hash.slice(1);reload(true);setInterval(()=>{if(!document.hidden)reload()},6500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reload()});
+</script></body></html>

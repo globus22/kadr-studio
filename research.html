@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Разведка • Кадр</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:5vw 4vw;max-width:990px;background:#f8f6ee;color:#1b2926;font:17px/1.5 "Segoe UI",sans-serif}h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.05em;line-height:1;margin:36px 0 14px}a{color:#145d4e}textarea,button,select,input{font:inherit;border-radius:12px;border:1px solid #b7c2b5;padding:12px;max-width:100%}textarea{width:100%;height:185px;margin:14px 0;background:white}button{background:#193f36;color:white;cursor:pointer}button:disabled{opacity:.6}article{background:white;margin:12px 0;border-radius:18px;padding:18px;overflow-wrap:anywhere}small{display:block;margin:12px 0}strong{color:#116149}label{display:block;font-weight:600;margin:20px 0 8px}#msg{color:#8c3311}h2{line-height:1.15}summary{cursor:pointer}input{width:100%}</style><link rel="stylesheet" href="/shell.css"><body class="k"><script src="/shell.js"></script><main class="work"><h1>Поиск тем</h1><p>Сравните ролики одного канала за одинаковый срок после выхода. Отношение просмотров к медиане поможет найти заметные темы. Смешивание каналов или сроков искажает результат.</p>
+<label for="mode">Способ сравнения</label><select id="mode"><option value="hand">Ввести просмотры</option><option value="yt">YouTube по ссылкам</option></select>
+<label for="raw" id="hint">По одной строке на ролик. Название и число просмотров разделите знаком |</label>
+<textarea id="raw" placeholder="Почему цена меняется дважды | 1200&#10;Сколько стоит минута | 3500&#10;Что выгоднее в магазине | 950"></textarea>
+<button id="go">Сравнить ролики</button><p role="status" id="msg"></p><div id="out"></div>
+<details><summary>Как работает импорт из YouTube</summary><p>Для этого режима задайте YOUTUBE_API_KEY перед запуском приложения. По кнопке «Сравнить» сервер отправит в YouTube Data API до 50 идентификаторов, чтобы получить публичные заголовки и просмотры. Используется квота вашего проекта. Публичные просмотры накопительные. Не сравнивайте короткие видео с длинными. Личные данные и файлы не нужны.</p></details>
+</main><script>
+const $=s=>document.getElementById(s),say=s=>$('msg').textContent=s
+async function api(k,v){let r=await fetch('/api/'+k,{method:'POST',headers:{'Content-Type':'application/json','X-Studio':'1'},body:JSON.stringify(v)});let a=await r.json();if(!r.ok)throw Error(a.error);return a}
+$('mode').onchange=()=>{$('raw').value='';$('out').replaceChildren();say('');$('hint').textContent=$('mode').value=='yt'?'По одной ссылке или ID на строку. Отправятся только ID в YouTube Data API.':'Название | просмотры';$('raw').placeholder=$('mode').value=='yt'?'Ссылки на 2–50 видео':'Заголовок | 1200'}
+$('go').onclick=async()=>{try{
+$('go').disabled=true;$('out').replaceChildren();say('Сравниваю…')
+let lines=$('raw').value.trim().split(/\r?\n/).filter(x=>x.trim()),yt=$('mode').value==='yt'
+let d=yt?{ids:lines.map(s=>{let m=s.trim().match(/(?:^|[?&]v=|youtu\.be\/|shorts\/)([-\w]{11})(?:$|[?&#/])/);if(!m)throw Error('Проверьте ссылку на ролик.');return m[1]})}:{rows:lines.map(s=>{let n=s.lastIndexOf('|'),v=s.slice(n+1).replace(/\s/g,'');if(n<1||!/^\d+$/.test(v))throw Error('Пример строки — Пицца для двоих | 2400');return {title:s.slice(0,n),views:Number(v)}})}
+let a=await api('research',d);say('Обработано '+a.rows.length+' из '+lines.length+'. Медиана просмотров — '+a.median.toLocaleString('ru-RU'))
+for(let r of a.rows){let e=document.createElement('article');e.innerHTML='<strong></strong><h2></h2><label>Свой ракурс для нового выпуска<input maxlength="90"></label><button>В банк идей</button><small role="status"></small>'
+e.querySelector('strong').textContent=r.views.toLocaleString('ru-RU')+' просмотров'+(a.median?'  ·  '+(r.views/a.median).toFixed(2)+' от медианы':'')
+e.querySelector('h2').textContent=r.title
+let b=e.querySelector('button'),input=e.querySelector('input'),note=e.querySelector('small')
+input.placeholder='Как бы вы объяснили это своей аудитории?'
+b.onclick=async()=>{try{let title=input.value.trim();if(!title)throw Error('Сформулируйте собственный вопрос для выпуска.');await api('idea',{title,source:title});b.disabled=true;note.textContent='Сохранено в банке идей.'}catch(x){note.textContent=x.message}}
+$('out').append(e)}
+}catch(e){say(e.message)}finally{$('go').disabled=false}}
+</script></html>

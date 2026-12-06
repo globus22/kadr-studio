@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кадр — студия контента</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light;scroll-padding:30px}body{--ink:#172f2d;--green:#075c4c;--muted:#526461;--paper:#f8f8f3;--line:#d9e1d9;--lime:#d4ef78;color:var(--ink);margin:0;font:16px/1.52 "Segoe UI",system-ui,sans-serif;background:var(--paper)}
+::selection{background:#e1f794}button,a,input,textarea,select{font:inherit;color:inherit}button,a,label.file{cursor:pointer}button,a{touch-action:manipulation}button,.btn{font-size:15px;font-weight:600;line-height:1.3;display:inline-flex;gap:9px;align-items:center;justify-content:center;border-radius:12px;padding:12px 17px;min-height:45px;border:1px solid var(--line);background:white;text-decoration:none;text-align:center;transition:background .16s,box-shadow .16s}button:hover,.btn:hover{background:#eef3ec;box-shadow:0 2px 6px #183a3112}button:disabled{opacity:.55;cursor:wait}.primary{background:var(--green);color:white;border-color:transparent}.primary:hover{background:#003f35}.text{padding:9px 6px;color:var(--green);border:0;background:none}.text:hover{box-shadow:none;background:#e5efe5}.quiet{font-size:14px;color:var(--muted)}:focus-visible{outline:3px solid #cc5700;outline-offset:3px}
+header{border-bottom:1px solid var(--line);background:#fffffc}.top,main,footer{max-width:1196px;margin:auto;padding-inline:34px}.top,.row,.spread,nav,.brand,.tag{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top,.spread{justify-content:space-between}.top{min-height:80px;padding-block:12px}nav{gap:2px}nav button{padding:11px 15px;color:var(--muted);background:none;border:0;min-height:42px}nav button[aria-current]{background:#e6f0e9;color:var(--green)}.brand{font-size:28px;letter-spacing:-1.5px;gap:9px;border:0;padding:0;background:transparent;font-weight:800}.brand:hover{background:none;box-shadow:none}.local{font-size:13px;color:var(--muted)}.local:before{content:"";display:inline-block;width:8px;height:8px;border-radius:100%;background:#41966e;margin-right:7px}
+main{padding-top:34px;min-height:70vh}h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1,h2,h3{line-height:1.14;letter-spacing:-.045em;font-weight:680}h1{font-size:clamp(36px,4.4vw,59px)}h2{font-size:27px}h3{font-size:20px;letter-spacing:-.025em}p{color:var(--muted)}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:750;color:var(--green)}.stack{display:grid;gap:18px;min-width:0}.stack>*{min-width:0}.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:stretch;overflow:hidden;border-radius:25px;background:white;border:1px solid var(--line)}.compose{padding:clamp(24px,3.3vw,45px);display:flex;flex-direction:column;gap:19px}.art{background:#e2efdf;display:grid;align-content:center;justify-items:center;padding:24px;position:relative;overflow:hidden}.art svg{width:100%;max-width:440px}.art .stamp{letter-spacing:.15em;font-size:11px;font-weight:700;margin-top:12px;color:#356550}.field, input:not([type=file]),textarea,select{width:100%;max-width:100%;background:#fcfcf9;border:1px solid #cdd8d0;border-radius:12px;display:block;padding:12px 14px;font-size:16px;font-weight:400;min-width:0}textarea{resize:vertical;line-height:1.5}textarea::placeholder,input::placeholder{color:#687773}.field{padding:0;overflow:hidden}.field textarea{border:0;background:none;padding:17px;min-height:136px}.field:focus-within{outline:2px solid var(--green);outline-offset:1px}.field textarea:focus{outline:none}.field .spread{padding:2px 12px 8px 14px}.file{min-height:40px;display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--green);font-weight:600}.file:hover{text-decoration:underline}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.file:focus-within{outline:2px solid var(--green)}label{font-size:14px;font-weight:600}label input,label textarea,label select{margin-top:7px}input[type=checkbox]{width:19px!important;display:inline!important;accent-color:var(--green)}.group{margin-top:36px;margin-bottom:19px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,.panel{background:white;border:1px solid var(--line);padding:24px;border-radius:18px;min-width:0}.card{display:flex;align-items:flex-start;flex-direction:column;gap:13px;text-align:left;justify-content:flex-start;font-weight:400}.card p{font-size:15px;line-height:1.45}.card:hover{background:white;box-shadow:0 5px 18px #1534250b;border-color:#8cab9c}.card h3{margin-top:3px}.cut{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.num,.badge{display:inline-block;border-radius:8px;padding:5px 10px;font-size:13px;background:#e2f0e6;color:#154e3e;font-weight:650}.card:nth-child(3n+2) .num,.queued,.rendering{background:#fff0d4;color:#7a4500}.card:nth-child(3n+3) .num{background:#e5e7fb;color:#46478c}.error,.danger{background:#ffe6df;color:#9b3724}.full{width:100%}.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(315px,1fr);gap:24px;align-items:start}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.narrow{max-width:760px;margin:auto}.section{margin-bottom:25px}.section p{margin-top:10px}.section h1{font-size:clamp(32px,4vw,46px)}.scene{padding:21px}.scene button{padding:5px 10px;min-height:36px}.scene label{display:block}.scene input{font-weight:600!important}.scene .row{gap:5px}.scene,.panel.stack{gap:14px}.subtle{background:#edf3e7;border-radius:14px;padding:16px 20px;color:#375443;font-size:15px}.step{font-weight:700;color:var(--green);font-size:14px}.pending{margin:24px 0;accent-color:var(--green);width:100%}.empty{padding:38px 22px;text-align:center;justify-items:center}.line{border-bottom:1px solid var(--line);padding-bottom:17px}.value{font-size:36px;letter-spacing:-.05em;font-weight:700}.film{background:#142d2c;border-radius:20px;padding:20px;display:grid;justify-items:center}video{width:100%;max-height:66vh;aspect-ratio:9/16;border-radius:11px;max-width:370px;background:#111}.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.thumbs img{width:100%;display:block;border-radius:6px}.bodycopy{white-space:pre-wrap;max-height:325px;overflow:auto;overflow-wrap:anywhere;font-size:16px;color:var(--ink)}.tool{padding:7px 10px;font-size:13px;min-height:37px}details summary{cursor:pointer;font-weight:650}details[open] summary{margin-bottom:14px}footer{margin:50px auto 24px;padding-top:20px;border-top:1px solid var(--line)}#toast{position:fixed;z-index:8;bottom:20px;left:50%;transform:translateX(-50%);max-width:94vw;width:max-content;background:#173c34;color:white;padding:14px 22px;box-shadow:0 6px 20px #0002;border-radius:14px;overflow-wrap:anywhere}#toast:empty{display:none}#toast.bad{background:#8a291f}.hide,[hidden]{display:none!important}.break{overflow-wrap:anywhere}.end{align-self:end}.card .spread{width:100%}.hero .primary{padding:15px 21px}.dot{height:8px;width:8px;display:inline-block;border-radius:8px;background:#568573}.art .stamp{text-align:center}
+@media(max-width:930px){.local{display:none}.top,main,footer{padding-inline:22px}.hero{grid-template-columns:1.55fr 1fr}.art{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{gap:8px}nav button{padding-inline:10px}.cols{gap:14px}.panel,.card{padding:18px}}
+@media(max-width:740px){.top{align-items:flex-start}.local{display:block;align-self:center}.brand{font-size:24px}nav{order:3;width:100%;overflow:auto;flex-wrap:nowrap}nav button{flex:none;font-size:14px;padding-inline:10px}.cols,.hero{grid-template-columns:minmax(0,1fr)}.art{display:none}.grid{grid-template-columns:minmax(0,1fr)}main{padding-top:18px}.top,main,footer{padding-inline:15px}.compose{gap:15px;padding:22px}.compose .primary{width:100%}.compose>.spread{flex-direction:column-reverse;align-items:stretch;gap:2px}.field .spread{gap:3px}.section h1{font-size:34px}.group{margin-top:23px}h2{font-size:24px}button,.btn{padding:11px 13px}.hero{border-radius:18px}.field textarea{font-size:16px;min-height:146px}.preview .film{order:-1}.sheet{order:2}.stack{gap:14px}}
+@media(max-width:420px){.pair{grid-template-columns:1fr}.scene .spread{gap:5px}.scene button{padding:5px 8px}}
+video,.preview,.preview>*{min-width:0;max-width:100%}.film{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}.thumbs a{min-width:0}.preview .stack{grid-template-columns:minmax(0,1fr)}.preview video{max-width:370px}.preview details{min-width:0}main:focus{outline:none}
+.art{background:#101916;color:#e8f2eb;padding:24px;align-content:center;gap:15px}
+.art a{color:#e8f2eb}.art .covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:375px}
+.art .covers a:first-child:last-child{grid-column:1/-1;max-width:185px;width:100%;justify-self:center}
+.art .covers a{width:100%;border:1px solid #557067;border-radius:12px;overflow:hidden;display:block;box-shadow:0 7px 21px #0006}
+.art img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.art .cover-placeholder{min-height:225px;display:grid;place-content:center;justify-items:center;padding:25px;border:1px solid #557067;border-radius:12px}
+.art .cover-placeholder p{color:#d6e8df;text-align:center}.scene-graphic .stack{margin-top:12px}
+
+@media(max-width:740px){.art{display:none}}
+</style>
+<link rel="stylesheet" href="/shell.css"><body class="k"><script src="/shell.js"></script>
+<main id="app" tabindex="-1"><p role="status">Открываем студию…</p></main>
+<footer class="spread quiet"><span>Кадр · Студия контента</span><span>Публикация только по решению автора</span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id), app=$('app'), fmt=n=>n==null?'—':Number(n||0).toLocaleString('ru-RU',{maximumFractionDigits:1});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(label,action,style='',index='')=>`<button type="button" class="${style}" data-action="${action}" data-index="${esc(index)}">${label}</button>`;
+const nav=(name,page,cl='text')=>`<button type="button" class="${cl}" data-go="${page}">${name}</button>`;
+const section=(title,sub='')=>`<div class="section"><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div>`;
+let state={jobs:[],ideas:[],profile:{}},source='',draft=null,active=null,screen='',timer,seq=0,tip,ideaName='',lastPage='home';
+function tell(msg,bad=false){clearTimeout(tip);$('toast').textContent=msg;$('toast').className=bad?'bad':'';tip=setTimeout(()=>$('toast').textContent='',bad?8500:3800)}
+async function api(url,body){
+ const raw=body instanceof Blob, opt=body===undefined?{}:{method:'POST',headers:{'X-Studio':'1','Content-Type':raw?'application/octet-stream':'application/json'},body:raw?body:JSON.stringify(body)};
+ let r;try{r=await fetch('/api/'+url,{...opt,cache:'no-store'})}catch{throw Error('Нет связи с локальной студией. Проверьте, запущен ли сервер, и повторите попытку.')}
+ let x;try{x=await r.json()}catch{throw Error('Сервер не вернул данные. Откройте студию через файл запуска.')}
+ if(!r.ok||x.error)throw Error(x.error||'Не удалось выполнить запрос');return x
+}
+function mount(html,name){if($('clipPlayer')?.src)URL.revokeObjectURL($('clipPlayer').src);app.innerHTML=html;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.go===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);app.focus({preventScroll:true});document.title=(app.querySelector('h1')?.textContent||'Студия')+' · Кадр'}
+function ideas(limit){return `<div class="grid">${state.ideas.slice(0,limit).map((a,i)=>`<button class="card" data-action="choose" data-index="${i}"><span class="spread"><span class="num">${String(i+1).padStart(2,'0')}</span><span aria-hidden="true">↗</span></span><h3>${esc(a.title)}</h3><p class="cut">${esc(a.source)}</p></button>`).join('')}</div>`}
+function showcase(){
+ const n=state.jobs.filter(j=>j.status==='ready'&&!j.approved&&!j.rejected&&!j.supersededBy).length;
+ return `<a class="artboard" href="/auto"><span class="arthead">Очередь проверки ${icon('arrow')}</span>
+ <svg class="illustration" viewBox="0 0 300 184" aria-hidden="true">
+ <g fill="none" stroke="#a49eff" opacity=".32"><ellipse cx="150" cy="98" rx="144" ry="46" transform="rotate(-18 150 98)"/><ellipse cx="150" cy="98" rx="144" ry="46" transform="rotate(15 150 98)"/></g>
+ <g fill="#bdb9ff"><circle cx="38" cy="56" r="3"/><circle cx="268" cy="124" r="3"/><path d="M245 25l2.5 9L257 37l-9.5 3-2.5 9-3-9-9-3 9-3zM44 119l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+ <g transform="rotate(-16 119 93)"><rect x="63" y="28" width="100" height="132" rx="11" fill="#39336c" stroke="#8276db"/><path d="M74 127l19-37 15 12 34-43 10 76H74Z" fill="#655ac7"/><circle cx="84" cy="56" r="9" fill="#a09bff"/></g>
+ <g transform="rotate(15 188 89)"><rect x="142" y="26" width="94" height="135" rx="11" fill="#5146bc" stroke="#ada1ff"/><path d="M154 43h70v48h-70z" fill="#7368ec"/><path d="M151 109h71m-71 10h62m-62 10h40" stroke="#b0a8f4" stroke-width="3" stroke-linecap="round"/></g>
+ <rect x="99" y="12" width="104" height="157" rx="12" fill="#e2dfff" stroke="#f6f6ff" stroke-width="2"/><rect x="106" y="19" width="90" height="129" rx="7" fill="#aaa2ff"/><circle cx="166" cy="51" r="19" fill="#ffe29d"/><path d="M106 95l30-40 17 19 13-9 30 26v52h-90Z" fill="#7770de"/><path d="M106 112l30-21 21 8 39-23v65q0 7-7 7h-76q-7 0-7-7Z" fill="#392e91"/>
+ <circle cx="151" cy="83" r="21" fill="#fff"/><path d="M146 73v20l15-10Z" fill="#5146e5"/><path d="M111 158h80" stroke="#a8a4d3" stroke-width="3" stroke-linecap="round"/><path d="M111 158h45" stroke="#5146e5" stroke-width="3" stroke-linecap="round"/><circle cx="156" cy="158" r="3" fill="#5146e5"/></svg>
+ <span class="artcopy"><b>${n?'На проверке · '+n:'Очередь свободна'}</b><span>${n?'Посмотрите ролики и выберите площадки':'Здесь появятся готовые выпуски'}</span></span></a>`;
+}
+function home(){
+ mount(`<div class="workspace-title spread"><div><h1>Студия</h1><p>${state.channel?esc(state.channel.subject):'От идеи до готового выпуска'}</p></div><a class="btn" href="/auto">${icon('auto')} Открыть автопилот</a></div>
+ <div class="composer-grid"><form id="compose" class="composer">
+ <div class="spread"><h2>${icon('pen')} Новый сценарий</h2><span class="subtle">${state.ai?'OpenAI':'Локальный сценарист'}</span></div>
+ <div class="prompt"><label for="source" class="sr">Задание сценаристу</label><textarea id="source" maxlength="30000" rows="4" required placeholder="О чём будет ролик? Добавьте вопрос, факты и вывод. Из них сценарист соберёт сцены и текст озвучки.">${esc(source)}</textarea>
+ <div class="spread">${state.asr?`<label class="file">${icon('attach')} Аудио или видео<input id="upload" class="sr" type="file" accept="video/*,audio/*,.mkv,.mov,.m4a,.wav,.mp3"></label>`:nav('Выбрать из банка идей','ideas')}<span class="quiet" id="count">${fmt(source.length)} зн.</span></div></div>
+ <div id="uploadStatus" class="quiet" role="status" hidden></div>
+ <div class="spread">${btn('Сохранить идею','saveIdea','text')}<button class="primary" type="submit">Создать сценарий ${icon('arrow')}</button></div>
+ <div id="writing" class="compose-wait" role="status" hidden>Сценарист готовит сцены и текст озвучки…</div>
+ ${draft?btn('Продолжить черновик','resume'):''}</form>${showcase()}</div>
+ <details class="panel section" id="cut"><summary>Собрать клип из своего видео</summary>
+ <form class="stack" id="clip"><p>Сохраните оригинальный голос и кадры. Выберите отрывок, а студия поместит его в вертикальный формат. Итоговый файл скачивается отдельно.</p>
+ <label>Видео со звуком до 200 МБ<input id="movie" required type="file" accept="video/*,.mov,.mkv"></label>
+ <div class="pair"><label>Начать с секунды<input id="startSec" type="number" min="0" max="600" value="0" step="0.1" required></label>
+ <label>Длительность, с<input id="duration" type="number" min="3" max="90" value="30" step="0.1" required></label></div>
+ <div class="row"><label style="display:flex;align-items:center;gap:8px"><input style="width:auto" id="trim" type="checkbox" checked>Сократить паузы</label>
+ <label style="display:flex;align-items:center;gap:8px"><input style="width:auto" id="burn" type="checkbox" ${state.asr?'':'disabled'}>Встроить русские титры</label></div>
+ <p class="quiet">Проверьте распознанные слова. Если в исходнике уже есть титры, оставьте новые выключенными.</p><button class="primary">Смонтировать клип</button><p id="clipstatus" role="status"></p>
+ <div id="cutResult" hidden><video controls playsinline id="clipPlayer" style="width:260px;max-width:100%"></video><p><a class="btn" id="getClip" download="clip.mp4">Скачать MP4</a></p></div></form></details>
+ <div class="group spread"><h2>Из банка идей</h2>${nav('Все идеи →','ideas')}</div>
+ ${state.ideas.length?ideas(3):'<p>Сохраните первый замысел в форме выше.</p>'}
+ ${state.jobs.length?`<div class="group spread"><h2>Последние выпуски</h2>${nav('Все выпуски →','jobs')}</div>${jobs(state.jobs.slice(0,3))}`:''}`,'home');
+ $('source').oninput=e=>{source=e.target.value;$('count').textContent=fmt(source.length)+' зн.'};
+}
+
+
+function field(id,title,v='',max=90,rows=0,req=true){let attr=`id="${id}" maxlength="${max}" ${req?'required':''}`;return `<label>${title}${rows?`<textarea ${attr} rows="${rows}">${esc(v)}</textarea>`:`<input ${attr} value="${esc(v)}">`}</label>`}
+function select(id,title,v,opts){return `<label>${title}<select id="${id}">${Object.entries(opts).map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('')}</select></label>`}
+function bank(){mount(`<div class="spread">${section('Банк идей','Выберите тему, чтобы открыть её в студии.')}<a class="btn" href="/research">Анализ конкурентов ↗</a></div>
+<details class="panel section" ${ideaName||!state.ideas.length?'open':''}><summary>Добавить идею</summary><form id="addIdea" class="stack">${field('ititle','Название',ideaName)}${field('isource','Исходный текст',ideaName?source:'',30000,4)}<div><button class="primary">Сохранить в банк</button></div></form></details>${ideas(state.ideas.length)}`,'ideas')}
+function profile(){let p=state.profile||{};mount(`<div class="narrow">${section('Стиль автора','Эти настройки применяются к новым сценариям.')}<form id="prefs" class="panel stack"><label>Манера речи<input list="styles" id="style" maxlength="200" value="${esc(p.style)}" placeholder="Выберите стиль или опишите свой"></label><datalist id="styles">${['Дружелюбно, на ты','Экспертно, на вы','Коротко и по делу','С юмором'].map(s=>`<option value="${s}"></option>`).join('')}</datalist>${field('cta','Фраза в конце выпуска',p.cta,150,3,false)}<div><button class="primary">Сохранить стиль</button></div></form>
+<div class="group stack"><h2>Подключения</h2><a class="btn" href="/connect">Все площадки и ключи</a><div class="panel stack"><h3>Сценарист</h3><p>${state.ai?'Включён OpenAI. Перед передачей текста попросим подтверждение.':'Локальный сценарист. Для свободной генерации настройте STUDIO_USE_AI и OPENAI_API_KEY по инструкции в CONNECTIONS.txt.'}</p><h3>Telegram · ${state.telegram?'настроен':'не подключён'}</h3><p>Задайте переменные TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID по инструкции в комплекте и перезапустите студию. Для канала дайте боту право публиковать. Каждую отправку нужно подтвердить отдельно.</p><h3>VK · стена или ручная загрузка</h3><p>Одобрите выпуск, скачайте ZIP и загрузите MP4 в VK Клипы. Текст и карточки можно использовать в отдельной записи.</p></div></div></div>`,'profile')}
+const graphics={auto:'Автоматически',comparison:'Сравнение',equation:'Расчёт',sequence:'Последовательность',trend:'График',quote:'Цитата',metric:'Ключевое число',spotlight:'Акцент',circles:'Сравнение кругов',tiles:'Четыре карточки',demo:'Анимированный опыт'};
+function sceneRows(){return draft.scenes.map((s,i)=>`<div class="panel stack scene" id="scene-${i}"><div class="spread"><span class="step">Сцена ${i+1}</span><div class="row">${i?btn('↑<span class="sr">Переместить сцену выше</span>','up','',i):''}${i+1<draft.scenes.length?btn('↓<span class="sr">Переместить сцену ниже</span>','down','',i):''}${draft.scenes.length>3?btn('Убрать','remove','',i):''}</div></div><div class="stack">${i===0?`<label><input type="checkbox" id="intro" ${s.role==='intro'?'checked':''}> Начать с короткого вопроса</label>`:''}${field('h'+i,'Заголовок в кадре',s.headline,65)}${field('t'+i,'Текст озвучки',s.text,180,3)}</div><details class="scene-graphic" ${s.visual?'open':''}><summary>Графика${s.visual?' · '+graphics[s.visual.kind]:''}</summary><div class="stack">${select('gkind'+i,'Вид графики',s.visual?.kind||'auto',graphics)}${field('gitems'+i,s.visual?.kind==='demo'?'Опыт и шаг анимации (0–4)':'Строки графики · по 45 знаков',s.visual?.items?.join('\n'),183,4,false)}${field('gcaption'+i,'Подпись к графике',s.visual?.caption,70,0,false)}</div></details></div>`).join('')}
+function edit(){
+ mount(`<div class="spread">${section('Сценарий выпуска','Проверьте факты, порядок сцен и текст озвучки.')}${nav('← К исходнику','home')}</div>
+ <form id="editor" class="stack"><div class="panel stack">${field('etitle','Название выпуска',draft.title)}${field('reference','Источник для проверки фактов · необязательно',draft.reference,500,2,false)}</div>
+ <details class="panel" open><summary>Сверка с исходным текстом</summary><p id="review" class="quiet"></p><details><summary>Показать исходник</summary><p class="bodycopy">${esc(source)}</p></details></details>
+ <div class="cols"><div class="stack"><div id="sceneList" class="stack">${sceneRows()}</div>${btn('+ Добавить сцену','addScene','full')}</div>
+ <div class="stack"><div class="panel stack"><h2>Оформление</h2>${select('voice','Озвучка',draft.voice||'female',{female:'Женский нейроголос',male:'Мужской нейроголос',silent:'Без голоса'})}${select('theme','Палитра',draft.theme||'paper',{paper:'Светлая редакционная',night:'Тёмная редакционная'})}<p class="quiet">Вертикальный MP4 · 720 × 1280</p></div>
+ <div class="panel stack"><h2>Тексты для соцсетей</h2>${field('post','Пост',draft.post,10000,8)}${field('thread','Threads · вопрос и ответ',draft.thread,10000,9)}<p class="quiet">Сначала дайте ситуацию и вопрос. Через пустую строку добавьте ответ и короткое объяснение. На каждый блок до 500 знаков.</p></div>
+ <div class="panel stack">${btn('Обновить пост по сценам','regroup')}<button class="primary full">Собрать выпуск →</button><p class="quiet">После сборки откроется предпросмотр. Публикация автоматически не запускается.</p></div></div></div></form>`,'home');
+ $('editor').oninput=sync;$('editor').onchange=sync;sceneButtons();review();
+}
+function sceneButtons(){document.querySelector('[data-action="addScene"]').hidden=draft.scenes.length>=10}
+const val=id=>$(id).value.trim();
+function review(){
+ const numbers=s=>new Set((s.replace(/(\d)[ \u00a0\u202f](?=\d{3}\b)/g,'$1').match(/\d+(?:[.,]\d+)?/g)||[]).map(n=>n.replace(',','.')))
+ const orig=numbers(source),sc=draft.scenes.map(a=>[a.headline,a.text,...(a.visual?.items||[]),a.visual?.caption].join(' ')).join(' '),sum=numbers(sc+' '+draft.title+' '+draft.post+' '+draft.thread.replace(/^\d+\/\d+\s+/gm,''))
+ const extra=[...sum].filter(n=>!orig.has(n))
+ const repeats=draft.scenes.filter((a,i,b)=>b.findIndex(x=>x.text.trim()===a.text.trim())!==i)
+ $('review').textContent=(extra.length?'Проверьте новые числа — '+extra.join(', ')+'. ':'Новых чисел в записи цифрами не найдено. ')+(repeats.length?'Есть повторяющиеся реплики. ':'')+'Смысл, расчёты и имена проверьте вручную.'
+}
+function sync(){
+ if(!$('editor'))return;
+ for(const k of ['post','thread','voice','theme','reference'])draft[k]=$(k).value;
+ draft.title=$('etitle').value;
+ draft.scenes=draft.scenes.map((_,i)=>{
+  const row={headline:$('h'+i).value,text:$('t'+i).value},kind=$('gkind'+i).value;
+  if(i===0 && $('intro').checked)row.role='intro';
+  if(kind!=='auto')row.visual={kind,items:$('gitems'+i).value.split('\n').map(x=>x.trim()).filter(Boolean),caption:val('gcaption'+i)};
+  return row;
+ });review();
+}
+const labels={queued:'В очереди',rendering:'Идёт сборка',ready:'На проверке',error:'Ошибка'};
+const badge=j=>`<span class="badge ${esc(j.status)}">${j.supersededBy?'Есть новая версия':j.rejected?'Отклонён':j.approved?'Одобрено':labels[j.status]||'Загрузка'}</span>`;
+const jobPath=id=>'job/'+encodeURIComponent(id);
+function date(v){if(!v)return '';const d=new Date(typeof v==='number'&&v<1e12?v*1000:v);return isNaN(d)?esc(v):d.toLocaleString('ru-RU',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function jobs(list){return `<div class="grid">${list.map(j=>`<button class="card" data-go="${esc(jobPath(j.id))}"><span class="spread">${badge(j)}<span aria-hidden="true">↗</span></span><h3>${esc(j.title)}</h3><span class="quiet">${date(j.created)}</span>${j.status==='ready'?'':`<p class="cut">${esc(j.message)}</p>`}</button>`).join('')}</div>`}
+function library(){mount(`<div class="spread">${section('Выпуски','Здесь хранятся версии сценариев и готовые материалы.')}${nav('+ Новый выпуск','new','primary')}</div>${state.jobs.length?jobs(state.jobs):`<div class="panel stack empty"><h2>Пока нет выпусков</h2><p>Выберите идею и соберите свой первый ролик.</p>${nav('Выбрать идею','ideas')}</div>`}`,'jobs')}
+function metrics(j){const m=j.metrics||{};return `<details class="panel" id="metrics"><summary>Показатели выпуска</summary><form class="stack" id="numbers"><p class="quiet">В общую аналитику попадёт последний срез по выпуску. Предыдущие замеры сохранятся.</p>${field('platform','Площадка',m.platform||'VK Клипы',40)}<div class="pair">${Object.entries({views:'Просмотры',shares:'Пересылки',leads:'Заявки',retention:'Доля просмотра, %'}).map(([k,v])=>`<label>${v}<input id="${k}" type="number" required min="0" ${k==='retention'?'max="100" step="0.1"':'step="1"'} value="${esc(m[k]??0)}"></label>`).join('')}</div><button>Сохранить показатели</button></form>${btn('История замеров','history','text')}<div id="measurements" class="stack quiet"></div></details>`}
+function threadPreview(text){
+ const parts=String(text||'').split(/\r?\n[^\S\r\n]*\r?\n/).map(x=>x.trim()).filter(Boolean);
+ return parts.length===2&&parts[0].includes('?')
+   ? parts.map((part,i)=>`<div><strong>${i?'Комментарий · ответ':'Пост · вопрос'}</strong><p class="bodycopy">${esc(part)}</p></div>`).join('')
+   : `<p class="bodycopy">${esc(text)}</p>`;
+}
+function detail(j){
+ active=j;
+ const path='/files/'+encodeURIComponent(j.id)+'/',d=j.data||{};
+ let ready=`<div class="cols preview"><div class="stack sheet"><div class="panel stack"><div class="spread"><h2>Карточки</h2><span class="quiet">5 PNG</span></div><div class="thumbs">${[1,2,3,4,5].map(i=>`<a href="${path}0${i}.png" target="_blank" rel="noopener"><img alt="Открыть карточку ${i}" src="${path}0${i}.png"></a>`).join('')}</div></div>
+ ${['post','thread'].map(k=>`<div class="panel stack"><div class="spread"><h3>${k==='post'?'Пост':'Threads'}</h3>${btn('Скопировать','copy','tool',k)}</div>${k==='thread'?threadPreview(d.thread):`<p class="bodycopy">${esc(d.post)}</p>`}</div>`).join('')}${d.reference?`<div class="panel stack"><h3>Источник</h3><p>${esc(d.reference)}</p></div>`:''}${metrics(j)}</div>
+ <div class="stack"><div class="film"><video controls playsinline preload="metadata" ${j.cover?`poster="${path}cover.jpg"`:''} src="${path}film.mp4" aria-label="Ролик для проверки"></video></div><p class="quiet">${esc((j.voice_engine==='kitten-tts-2-mini'?{female:'Анастасия',male:'Дмитрий'}:j.voice_engine==='tiny-voca-ru'?{female:'Женский нейроголос',male:'Мужской нейроголос'}:{female:'Женский голос',male:'Мужской голос',silent:'Без голоса',recorded:'Запись диктора'})[j.actual_voice]||'')}${j.actual_voice && j.actual_voice!=='recorded' && j.actual_voice!==d.voice?' · Использован запасной режим. Проверьте звук.':''}</p>
+ ${(j.review||[]).map(note=>`<p class="quiet">${esc(note)}</p>`).join('')}${j.approved?`<a class="primary btn" download href="${path}kit.zip">Скачать комплект ZIP ↓</a>`:''}${j.supersededBy?`<a class="btn primary" href="/auto?job=${encodeURIComponent(j.supersededBy)}">К новой версии →</a>`:j.rejected?'<p>Выпуск отклонён</p>':`<a class="btn primary" href="/auto?job=${j.id}">К одобрению и площадкам →</a>`}</div></div>`;
+ mount(`<div class="spread section">${nav('← Все выпуски','jobs')}${badge(j)}${j.data?btn('Изменить копию','reedit'):''}</div><div class="section"><h1>${esc(j.title)}</h1><p class="quiet">${date(j.created)}</p></div>${j.status==='ready'?ready:`<div class="panel stack"><h2>${j.status==='error'?'Не удалось завершить сборку':'Собираем выпуск'}</h2><p role="status" id="jobmessage">${esc(j.message)}</p>${j.status==='error'?btn('Вернуться к сценарию','reedit','primary'):'<progress aria-label="Идёт сборка" class="pending"></progress><p>Можно перейти к другим идеям. Оставьте сервер запущенным.</p>'}</div>`}`,'jobs');
+}
+function stats(){
+ const list=state.jobs.filter(j=>j.metrics?.views>0),sum=k=>list.reduce((n,j)=>n+ +j.metrics[k],0),rate=j=>1000*j.metrics.shares/j.metrics.views;
+ list.sort((a,b)=>rate(b)-rate(a));
+ mount(section('Аналитика','Внесите показатели вручную в карточке выпуска. Для сравнения выбирайте одинаковые периоды и площадки.')+`<div class="grid">${[['Просмотры','views'],['Пересылки','shares'],['Заявки','leads']].map(([label,k])=>`<div class="panel"><p>${label}</p><div class="value">${fmt(sum(k))}</div></div>`).join('')}</div>`+(list.length?`<div class="group spread"><h2>Пересылки на 1 000 просмотров</h2>${btn('Перенести лидера в план','plan','primary',list[0].id)}</div><div class="stack">${list.map(j=>`<button class="card full" data-go="${esc(jobPath(j.id))}"><span class="spread"><span class="num">${fmt(rate(j))} на 1 000</span><span>${esc(j.metrics.platform)} ↗</span></span><h3>${esc(j.title)}</h3><p>${fmt(j.metrics.views)} просм. · ${fmt(j.metrics.retention)}% просмотра · ${fmt(j.metrics.leads)} заявок</p></button>`).join('')}</div>`:`<div class="group panel stack empty"><h2>Ещё нет данных</h2><p>Откройте готовый выпуск и заполните раздел «Показатели выпуска».</p>${nav('К выпускам','jobs')}</div>`),'stats')
+}
+
+
+async function refreshJob(id,t){
+ if(t!==seq)return;
+ try{const j=await api(jobPath(id));if(t!==seq)return;if(!active||String(active.id)!==String(id)||!$('jobmessage')||!['queued','rendering'].includes(j.status))detail(j);else $('jobmessage').textContent=j.message||'Идёт сборка…';
+ if(['queued','rendering'].includes(j.status))timer=setTimeout(()=>refreshJob(id,t),1800)
+ }catch(e){if(t===seq){tell(e.message,true);timer=setTimeout(()=>refreshJob(id,t),4500)}}
+}
+async function go(name){
+ clearTimeout(timer);const t=++seq;screen=name;
+ if(name==='new'){source='';draft=null;name=screen='home'}
+ try{
+ if(name.startsWith('job/')){active=null;mount('<p role="status">Открываем выпуск…</p>','jobs');return refreshJob(decodeURIComponent(name.slice(4)),t)}
+ if(name==='edit'){edit();return}
+ const data=await api('state');if(t!==seq)return;state=data;setChannel(data.channel);$('connection').textContent='Локальная студия';
+ if(name==='home')home();else if(name==='ideas')bank();else if(name==='profile')profile();else if(name==='stats')stats();else if(name==='jobs'){library();if(state.jobs.some(j=>['rendering','queued'].includes(j.status)))timer=setTimeout(()=>{if(t===seq&&!app.contains(document.activeElement.closest('button')))go('jobs')},4000)}
+ }catch(e){if(t===seq){$('connection').textContent='Нет связи';mount(`<div class="panel stack empty"><h2>Студия недоступна</h2><p>${esc(e.message)}</p>${btn('Повторить','retry','primary')}</div>`,name)}}
+}
+async function run(b,fn){if(b.disabled)return;b.disabled=true;let old=b.innerHTML;if(b.tagName==='BUTTON')b.textContent='Подождите…';try{await fn()}catch(e){tell(e.message,true)}finally{b.disabled=false;if(b.tagName==='BUTTON'&&!b.hasAttribute('data-permanent'))b.innerHTML=old}}
+app.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target,b=e.submitter||f.querySelector('button:not([type="button"])'),t=seq;
+ run(b,async()=>{
+ switch(f.id){
+ case 'clip':{
+ const file=$('movie').files[0], status=$('clipstatus')
+ if(!file?.size||file.size>200*1024*1024)throw Error('Нужен файл до 200 МБ.')
+ status.textContent='Монтируем на этом компьютере. Оставьте вкладку открытой…';$('cutResult').hidden=true
+ try{
+ const r=await fetch('/api/clip',{method:'POST',headers:{'X-Studio':'1','X-Start':val('startSec'),'X-Duration':val('duration'),'X-Trim':+$('trim').checked,'X-Captions':+$('burn').checked},body:file})
+ if(!r.ok)throw Error((await r.json()).error)
+ const blob=await r.blob();if(t!==seq)return
+ if($('clipPlayer').src)URL.revokeObjectURL($('clipPlayer').src)
+ $('clipPlayer').src=$('getClip').href=URL.createObjectURL(blob);$('cutResult').hidden=false
+ status.textContent='Готово · '+Number(r.headers.get('X-Seconds')).toFixed(1)+' с · сокращено пауз — '+r.headers.get('X-Cuts')+'. Скачайте клип до перехода на другой экран.'
+ }catch(err){status.textContent='Не удалось собрать клип.';throw err}break}
+ case 'compose':{
+ if(!source.trim())throw Error('Опишите идею или загрузите файл.');
+ if(state.ai&&!confirm('Сценарий создаст OpenAI. Отправить исходный текст и стиль автора в OpenAI?'))return;
+ const wait=$('writing');wait.hidden=false;let d;try{d=await api('draft',{confirm_ai:state.ai===true,source:source.trim(),style:state.profile?.style||'',cta:state.profile?.cta||''})}finally{wait.hidden=true}if(t!==seq)return;draft=d;go('edit');break}
+ case 'editor':{sync();const {id}=await api('render',draft);if(t===seq)go(jobPath(id));else tell('Сборка началась. Откройте «Выпуски».');break}
+ case 'prefs':await api('profile',{style:val('style'),cta:val('cta')});tell('Стиль автора сохранён');break;
+ case 'addIdea':await api('idea',{title:val('ititle'),source:val('isource')});ideaName='';if(t===seq)go('ideas');tell('Идея сохранена');break;
+ case 'numbers':{const m={id:active.id,platform:val('platform')};for(const k of ['views','shares','retention','leads'])m[k]=Number(val(k));await api('metrics',m);if(t===seq)go('stats');tell('Показатели сохранены');break}
+ }
+ })
+});
+app.addEventListener('change',e=>{
+ const b=e.target;if(b.id!=='upload'||!b.files?.length)return;const file=b.files[0],t=seq,form=$('compose'),s=$('uploadStatus'),box=$('source');
+ run(b,async()=>{
+ try{
+ if(file.size>200*1024*1024||!file.size)throw Error('Нужен непустой файл размером до 200 МБ.');
+ if(source.trim()&&!confirm('Заменить текущий текст расшифровкой?'))return;
+ s.hidden=false;s.textContent='Распознаём речь на компьютере. Это может занять несколько минут…';box.readOnly=true;form.querySelector('.primary').disabled=true;
+ const d=await api('transcribe',file);if(t!==seq)return;if(!d.text?.trim())throw Error('Речь не распознана. Попробуйте другую запись.');source=d.text.slice(0,30000);box.value=source;$('count').textContent=fmt(source.length)+' зн.';tell(d.text.length>30000?'Вставлены первые 30 000 знаков. Проверьте окончание.':'Расшифровка готова. Проверьте имена и числа.')
+ }finally{b.value='';s.hidden=true;box.readOnly=false;form.querySelector('.primary').disabled=false}
+ })
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-go],button[data-action]');if(!b||b.disabled)return;const {go:page,action:a,index:k}=b.dataset,t=seq;
+ if(page){if(page==='ideas')ideaName='';if(page==='new'&&draft&&!confirm('Начать новый выпуск и закрыть текущий черновик?'))return;go(page);return}
+ run(b,async()=>{
+ switch(a){
+ case 'history':{const rows=await api('history/'+encodeURIComponent(active.id));if(t===seq)$('measurements').innerHTML=rows.length?rows.slice().reverse().map(r=>`<p class="line">${date(r.at)} · ${esc(r.platform)}<br>${fmt(r.views)} просм. · ${fmt(r.shares)} пересылок · ${fmt(r.leads)} заявок · ${fmt(r.retention)}%</p>`).join(''):'Замеров ещё нет.';break}
+ case 'retry':go(screen);break;
+ case 'choose':if(source&&source!==state.ideas[k].source&&!confirm('Заменить текст в студии выбранной идеей?'))return;source=state.ideas[k].source;draft=null;go('home');break;
+ case 'saveIdea':if(!source.trim())throw Error('Сначала введите текст идеи.');ideaName=source.trim().split('\n')[0].slice(0,90);go('ideas');break;
+ case 'regroup':{sync();if(!confirm('Заменить текущий пост текстом из сцен?'))break
+ const lines=draft.scenes.map(a=>a.text);$('post').value=draft.title+'\n\n'+lines.join('\n\n');sync();tell('Пост обновлён');break}
+ case 'resume':go('edit');break;
+ case 'up':case 'down':case 'addScene':case 'remove':{
+ sync();let i=Number(k),ar=draft.scenes;
+ if(a==='remove'){if(!confirm('Убрать сцену из этого черновика?'))return;ar.splice(i,1);i=Math.min(i,ar.length-1)}
+ else if(a==='addScene'){ar.push({headline:'',text:''});i=ar.length-1}
+ else {let j=i+(a==='up'?-1:1);[ar[i],ar[j]]=[ar[j],ar[i]];i=j}
+ $('sceneList').innerHTML=sceneRows();sceneButtons();$('h'+i).focus();break}
+ case 'reedit':if(!active?.data)throw Error('Сценарий этого выпуска недоступен.');draft=structuredClone(active.data);source=draft.scenes.map(s=>s.text).join('\n');go('edit');break;
+ case 'copy':try{await navigator.clipboard.writeText(active.data[k]);tell('Текст скопирован')}catch{const r=document.createRange();r.selectNodeContents(b.closest('.panel').querySelector('.bodycopy'));const s=getSelection();s.removeAllRanges();s.addRange(r);tell('Текст выделен. Нажмите Ctrl+C.')}break;
+ case 'approve':await api('approve',{id:active.id});if(t===seq)go(screen);tell('Выпуск одобрен. Архив доступен для скачивания.');break;
+ case 'publish':if(!confirm('Отправить ролик «'+active.title+'» в настроенный чат Telegram? Сообщение увидят участники чата.'))return;
+ try{await api('publish',{id:active.id,confirm:true});tell('Ролик отправлен в Telegram')}finally{if(t===seq)go(screen)}break;
+ case 'plan':{const j=await api(jobPath(k));const title=('Продолжение · '+j.title).slice(0,90);await api('idea',{title,source:('Продолжи тему «'+j.title+'». Приведи новый пример и проверь его на практике.\n\nВ прошлом выпуске\n'+(j.data?.scenes||[]).map(s=>s.text).join(' ')).slice(0,30000)});if(t===seq){ideaName='';go('ideas')}tell('Продолжение добавлено в банк идей');break}
+ }
+ })
+});
+const deep=new URLSearchParams(location.search).get('job');go(deep&&/^[0-9a-f]{32}$/.test(deep)?jobPath(deep):(['ideas','jobs','stats','profile'].includes(new URLSearchParams(location.search).get('view'))?new URLSearchParams(location.search).get('view'):'home'));
+</script></html>
+
+
+
